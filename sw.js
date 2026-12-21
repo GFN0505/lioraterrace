@@ -3,17 +3,17 @@
    Images, styles and scripts: served from the saved copy, refreshed in the background.
    The video is never cached here (too large). Bump VERSION when you change files. */
 
-var VERSION = 'liora-v9';
+var VERSION = 'liora-v10';
 var CORE = [
   './',
   'index.html',
-  'css/styles.css?v=9',
-  'js/main.js?v=9',
-  'js/effects.js?v=9',
-  'js/booking.js?v=9',
-  'js/gallery.js?v=9',
-  'js/tour.js?v=9',
-  'js/track.js?v=9',
+  'css/styles.css?v=10',
+  'js/main.js?v=10',
+  'js/effects.js?v=10',
+  'js/booking.js?v=10',
+  'js/gallery.js?v=10',
+  'js/tour.js?v=10',
+  'js/track.js?v=10',
   'images/signage-wall.jpg',
   'images/favicon.svg',
   'icons/icon-192.png'
