@@ -14,14 +14,20 @@ var WHATSAPP = '2347025150660';   // WhatsApp number for wa.me links, no plus si
 var BOOKING_URL = null;
 
 // Hero slideshow. Add photos to /images and list them here.
-// pos sets which part of the photo stays in view when it's cropped to the wide hero.
+//   label — short caption shown in the slide counter and rail
+//   pos   — which part of the photo stays in view when it's cropped to the wide hero
+//           (raise the % to move the subject up the screen)
+//   mpos  — the same, for phones and narrow screens, where the sides get cropped instead
+//   pan   — direction of the slow zoom-and-pan, as [x, y] offsets
 var HERO_SLIDES = [
-  { src: 'images/signage-day.jpg', alt: 'Liora Terrace signage on the brick-clad front of the building, under a clear blue sky', pos: 'center 68%' },
-  { src: 'images/sign-night.jpg', alt: 'The illuminated Liora Terrace sign at night, with the lit reception beyond', pos: 'center 70%' },
-  { src: 'images/walkway-night.jpg', alt: 'The lantern-lit walkway at Liora Terrace at night, warm pools of light along a stone path lined with palms', pos: 'center 60%' },
-  { src: 'images/studio-bedroom-1.jpg', alt: 'The studio: an upholstered bed with crisp white linen and warm cove lighting', pos: 'center 60%' }
+  { src: 'images/sign-night.jpg', label: 'Night arrival', pos: 'center 70%', mpos: '24% 50%', pan: ['3%', '2%'],
+    alt: 'The illuminated Liora Terrace sign at night, with the lit reception beyond' },
+  { src: 'images/signage-wall.jpg', label: 'The terrace', pos: 'center 48%', mpos: '22% 50%', pan: ['-3%', '1.5%'],
+    alt: 'Liora Terrace signage on the brick-clad front, with the suites and paved forecourt beyond' },
+  { src: 'images/studio-bedroom-1.jpg', label: 'Your studio', pos: 'center 62%', mpos: '62% 50%', pan: ['2%', '-2%'],
+    alt: 'The studio: an upholstered bed with crisp white linen and warm cove lighting' }
 ];
-var SLIDE_MS = 6000;
+var SLIDE_MS = 6500;
 
 // Gallery. Add photos to /images and list them here, in display order.
 var GALLERY = [
@@ -70,49 +76,169 @@ var GALLERY = [
   mobileNav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
 
   // ---- Hero slideshow ----
-  var media = $('.hero__media');
-  var dotsWrap = $('.hero__dots');
-  var slides = [], dots = [], current = 0, timer = null;
+  // Each slide wipes in from the right behind a glowing light sweep while the
+  // previous one recedes. The rail's progress bar drives the timing: when the
+  // active bar finishes filling, the next slide plays. Pausing the bar (tab
+  // hidden, hero off screen, pointer on the rail) pauses the slideshow too.
+  var heroEl = $('#top');
+  var track = $('.hero__track');
+  var rail = $('.hero__rail');
+  var sweep = $('.hero__sweep');
+  var readNum = $('.hero__readout-num');
+  var readLabel = $('.hero__readout-label');
+  var total = HERO_SLIDES.length;
+  var slides = [], railItems = [], current = 0, prevTimer = null;
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function isReduced() { return !!(reduceMotion && reduceMotion.matches); }
+
+  heroEl.style.setProperty('--slide-ms', SLIDE_MS + 'ms');
+  $('.hero__readout-total').textContent = two(total);
 
   HERO_SLIDES.forEach(function (s, i) {
     var img = el('img', {
-      class: 'hero__slide' + (i === 0 ? ' is-active' : ''),
-      src: s.src, alt: s.alt, decoding: 'async',
-      loading: i === 0 ? 'eager' : 'lazy'
+      class: 'hero__slide', src: s.src, alt: s.alt, decoding: 'async', loading: 'eager'
     });
-    img.style.objectPosition = s.pos || 'center';
-    if (i !== 0) img.setAttribute('aria-hidden', 'true');
-    media.appendChild(img);
+    if (i === 0) img.setAttribute('fetchpriority', 'high');
+    img.style.setProperty('--pan-x', (s.pan || [])[0] || '2%');
+    img.style.setProperty('--pan-y', (s.pan || [])[1] || '1%');
+    img.setAttribute('aria-hidden', 'true');
+    track.appendChild(img);
     slides.push(img);
 
-    var dot = el('button', {
-      type: 'button', class: 'hero__dot',
-      'aria-label': 'Show hero photo ' + (i + 1) + ' of ' + HERO_SLIDES.length,
-      'aria-current': i === 0 ? 'true' : 'false'
+    var item = el('button', {
+      type: 'button', class: 'rail__item',
+      'aria-label': 'Show hero photo ' + (i + 1) + ' of ' + total + ': ' + (s.label || s.alt),
+      'aria-current': 'false'
     });
-    dot.appendChild(document.createElement('span'));
-    dot.addEventListener('click', function () { show(i); startSlides(); });
-    dotsWrap.appendChild(dot);
-    dots.push(dot);
+    item.innerHTML = '<span class="rail__top"><span class="rail__num">' + two(i + 1) + '</span>' +
+      '<span class="rail__label">' + (s.label || '') + '</span></span><span class="rail__bar"><i></i></span>';
+    item.addEventListener('click', function () { if (i !== current) show(i); });
+    item.querySelector('.rail__bar i').addEventListener('animationend', function (e) {
+      if (e.animationName === 'rail-fill' && i === current) show((current + 1) % total);
+    });
+    rail.appendChild(item);
+    railItems.push(item);
   });
-  dotsWrap.hidden = HERO_SLIDES.length < 2;
+  rail.hidden = total < 2;
 
-  function show(i) {
+  // Crop position: wide screens crop top/bottom, phones crop the sides
+  var narrow = window.matchMedia ? matchMedia('(max-width: 880px)') : null;
+  function placeSlides() {
+    var isNarrow = !!(narrow && narrow.matches);
+    slides.forEach(function (img, i) {
+      var s = HERO_SLIDES[i];
+      img.style.objectPosition = (isNarrow && s.mpos) || s.pos || 'center';
+    });
+  }
+  placeSlides();
+  if (narrow && narrow.addEventListener) narrow.addEventListener('change', placeSlides);
+
+  function restart(node, cls) {
+    node.classList.remove(cls);
+    void node.offsetWidth; // reflow so the animation plays again
+    node.classList.add(cls);
+  }
+
+  function show(i, first) {
+    var prev = current;
     current = i;
     slides.forEach(function (img, j) {
-      img.classList.toggle('is-active', j === i);
-      if (j === i) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
+      img.classList.remove('is-prev');
+      if (j !== i) { img.classList.remove('is-active'); img.setAttribute('aria-hidden', 'true'); }
     });
-    dots.forEach(function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+    if (!first && prev !== i) {
+      slides[prev].classList.add('is-prev');
+      clearTimeout(prevTimer);
+      prevTimer = setTimeout(function () { slides[prev].classList.remove('is-prev'); }, 1300);
+    }
+    slides[i].removeAttribute('aria-hidden');
+    restart(slides[i], 'is-active');
+    if (!isReduced()) restart(sweep, 'run');
+
+    railItems.forEach(function (r, j) { r.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+    restart(railItems[i], 'is-playing');
+
+    readNum.textContent = two(i + 1);
+    readLabel.textContent = HERO_SLIDES[i].label || '';
+    restart(readNum.parentNode.parentNode, 'flash');
   }
-  function stopSlides() { if (timer) { clearInterval(timer); timer = null; } }
-  function startSlides() {
-    stopSlides();
-    if (HERO_SLIDES.length < 2 || (reduceMotion && reduceMotion.matches)) return;
-    timer = setInterval(function () { show((current + 1) % HERO_SLIDES.length); }, SLIDE_MS);
+
+  // Pause when the tab is hidden, the hero is scrolled away, or the pointer rests on the rail
+  var hiddenTab = false, offScreen = false, onRail = false;
+  function updatePause() { heroEl.classList.toggle('is-paused', hiddenTab || offScreen || onRail); }
+  document.addEventListener('visibilitychange', function () { hiddenTab = document.hidden; updatePause(); });
+  rail.addEventListener('mouseenter', function () { onRail = true; updatePause(); });
+  rail.addEventListener('mouseleave', function () { onRail = false; updatePause(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) { offScreen = !entries[0].isIntersecting; updatePause(); })
+      .observe(heroEl);
   }
-  if (reduceMotion && reduceMotion.addEventListener) reduceMotion.addEventListener('change', startSlides);
-  startSlides();
+
+  // Swipe between slides on touch screens
+  var swipeX = null;
+  heroEl.addEventListener('touchstart', function (e) {
+    swipeX = (e.target.closest('a, button, input') || !e.touches[0]) ? null : e.touches[0].clientX;
+  }, { passive: true });
+  heroEl.addEventListener('touchend', function (e) {
+    if (swipeX == null || !e.changedTouches[0]) return;
+    var dx = e.changedTouches[0].clientX - swipeX;
+    if (Math.abs(dx) > 50) show((current + (dx < 0 ? 1 : total - 1)) % total);
+    swipeX = null;
+  });
+
+  // Arrow keys move between rail buttons
+  rail.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    var n = (current + d + total) % total;
+    show(n);
+    railItems[n].focus();
+  });
+
+  // Subtle depth: the photo drifts against the pointer (mouse/trackpad only)
+  if (window.matchMedia && matchMedia('(pointer: fine)').matches) {
+    var raf = null;
+    heroEl.addEventListener('mousemove', function (e) {
+      if (isReduced() || raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = null;
+        var r = heroEl.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        track.style.setProperty('--mx', (-x * 24).toFixed(1) + 'px');
+        track.style.setProperty('--my', (-y * 16).toFixed(1) + 'px');
+      });
+    });
+    heroEl.addEventListener('mouseleave', function () {
+      track.style.setProperty('--mx', '0px');
+      track.style.setProperty('--my', '0px');
+    });
+  }
+
+  // Headline arrives word by word
+  var h1 = $('.hero h1');
+  if (h1 && !isReduced()) {
+    h1.setAttribute('aria-label', h1.textContent);
+    h1.innerHTML = h1.textContent.trim().split(/\s+/).map(function (w, i) {
+      return '<span class="w" aria-hidden="true" style="--i:' + i + '">' + w + '</span>';
+    }).join(' ');
+  }
+
+  heroEl.classList.toggle('is-reduced', isReduced());
+  if (reduceMotion && reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', function () { heroEl.classList.toggle('is-reduced', isReduced()); });
+  }
+  // Start once the first photo is ready, so the opening wipe never reveals an empty frame
+  var started = false;
+  function start() { if (!started) { started = true; show(0, true); } }
+  var firstImg = slides[0];
+  if (firstImg.complete && firstImg.naturalWidth) start();
+  else {
+    firstImg.addEventListener('load', start);
+    firstImg.addEventListener('error', start);
+    setTimeout(start, 2500);
+  }
 
   // ---- Past-hero state (mobile book bar, WhatsApp button offset) ----
   var hero = $('#top');

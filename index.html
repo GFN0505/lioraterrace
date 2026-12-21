@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <script src="js/main.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -58,9 +58,18 @@
 
 <!-- 2. HERO -->
 <section id="top" class="hero" aria-label="Welcome">
-  <div class="hero__media par"><!-- slides added by js/main.js --></div>
+  <div class="hero__media par">
+    <div class="hero__track"><!-- slides added by js/main.js --></div>
+  </div>
   <div class="hero__shade" aria-hidden="true"></div>
-  <div class="hero__dots" role="group" aria-label="Hero photos"></div>
+  <div class="hero__fx" aria-hidden="true"></div>
+  <div class="hero__sweep" aria-hidden="true"></div>
+  <div class="hero__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hero__readout" aria-hidden="true">
+    <p class="hero__readout-count"><span class="hero__readout-num">01</span><span class="hero__readout-of">/ <span class="hero__readout-total">03</span></span></p>
+    <p class="hero__readout-label"></p>
+  </div>
+  <div class="hero__rail" role="group" aria-label="Hero photos"></div>
   <div class="wrap hero__content hfx">
     <p class="hero__eyebrow">Jos · Plateau State</p>
     <h1>Your Home Away From Home in Jos</h1>
