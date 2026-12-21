@@ -20,10 +20,10 @@ var BOOKING_URL = null;
 //   mpos  — the same, for phones and narrow screens, where the sides get cropped instead
 //   pan   — direction of the slow zoom-and-pan, as [x, y] offsets
 var HERO_SLIDES = [
-  { src: 'images/sign-night.jpg', label: 'Night arrival', pos: 'center 70%', mpos: '24% 50%', pan: ['3%', '2%'],
-    alt: 'The illuminated Liora Terrace sign at night, with the lit reception beyond' },
   { src: 'images/signage-wall.jpg', label: 'The terrace', pos: 'center 48%', mpos: '22% 50%', pan: ['-3%', '1.5%'],
     alt: 'Liora Terrace signage on the brick-clad front, with the suites and paved forecourt beyond' },
+  { src: 'images/pergola-night.jpg', label: 'After dark', pos: 'center 55%', mpos: '50% 50%', pan: ['3%', '2%'],
+    alt: 'The planted walkway beneath the pergola at night, lit by warm wall lights between the suites' },
   { src: 'images/studio-bedroom-1.jpg', label: 'Your studio', pos: 'center 62%', mpos: '62% 50%', pan: ['2%', '-2%'],
     alt: 'The studio: an upholstered bed with crisp white linen and warm cove lighting' }
 ];
