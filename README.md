@@ -1,6 +1,6 @@
 # Liora Terrace
 
-Website for Liora Terrace, short-let studio apartments off Adonai Drep Road, Jos, Plateau State.
+Website for Liora Terrace, short-let studio apartments in Jos, Plateau State.
 
 Plain HTML, CSS and JavaScript. No build step and no dependencies.
 
