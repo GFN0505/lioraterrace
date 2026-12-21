@@ -23,13 +23,13 @@ All of these are at the top of `js/main.js`:
 - **Hero photos**: `HERO_SLIDES`. With two or more photos, the hero turns into a slideshow with dots.
 - **Gallery photos**: `GALLERY`.
 
-### Adding the missing photos
+### Adding or swapping photos
 
-The design calls for 15 photos (exterior, reception, walkways, signage, parking) that weren't in the exported file. Their planned filenames and descriptions are listed in comments above `HERO_SLIDES` and `GALLERY` in `js/main.js`. To add one:
+1. Save the photo to `images/` (JPG or WebP, ideally 1600px or less on the long side).
+2. Add a line to `GALLERY` (or `HERO_SLIDES`) in `js/main.js`, for example:
+   `{ src: 'images/pool.jpg', alt: 'Short description of the photo for screen readers' },`
 
-1. Save it to `images/` (WebP or JPG, about 1600px on the long side).
-2. Add a line to the list, for example:
-   `{ src: 'images/gallery-exterior.webp', alt: 'Liora Terrace exterior and signage under a clear blue sky' },`
+In `HERO_SLIDES`, `pos` controls which part of a photo stays visible when it's cropped to the wide hero. Raise the percentage to show more of the lower part of the photo, which moves the subject up the screen.
 
 ## View it locally
 

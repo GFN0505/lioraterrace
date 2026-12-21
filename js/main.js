@@ -14,33 +14,34 @@ var WHATSAPP = '2347025150660';   // WhatsApp number for wa.me links, no plus si
 var BOOKING_URL = null;
 
 // Hero slideshow. Add photos to /images and list them here.
-// Planned slides from the design (photos not yet added):
-//   images/hero-signage-day.webp   — Liora Terrace signage on the brick-clad front, clear blue sky
-//   images/hero-sign-night.webp    — The illuminated sign at night, lit reception beyond
-//   images/hero-walkway-night.webp — Lantern-lit walkway at night, stone path lined with palms (pos 'center 60%')
+// pos sets which part of the photo stays in view when it's cropped to the wide hero.
 var HERO_SLIDES = [
-  { src: 'images/studio-bed.webp', alt: 'The studio: an upholstered bed with crisp white linen and warm cove lighting', pos: 'center 55%' }
+  { src: 'images/signage-day.jpg', alt: 'Liora Terrace signage on the brick-clad front of the building, under a clear blue sky', pos: 'center 68%' },
+  { src: 'images/sign-night.jpg', alt: 'The illuminated Liora Terrace sign at night, with the lit reception beyond', pos: 'center 70%' },
+  { src: 'images/walkway-night.jpg', alt: 'The lantern-lit walkway at Liora Terrace at night, warm pools of light along a stone path lined with palms', pos: 'center 60%' },
+  { src: 'images/studio-bedroom-1.jpg', alt: 'The studio: an upholstered bed with crisp white linen and warm cove lighting', pos: 'center 60%' }
 ];
 var SLIDE_MS = 6000;
 
 // Gallery. Add photos to /images and list them here, in display order.
-// Planned photos from the design (not yet added):
-//   images/gallery-exterior.webp          — Liora Terrace exterior and signage under a clear blue sky
-//   images/gallery-pergola.webp           — Sunlit pergola walkway between the studios, lined with planters
-//   images/gallery-reception-night.webp   — Reception entrance glowing with warm light at night
-//   images/gallery-reception-day.webp     — Reception building with tiled roof and potted palms by day
-//   images/gallery-plant-wall.webp        — Slatted plant wall and lit walkway in the evening
-//   images/gallery-entrance-garden.webp   — Entrance garden with hanging plants on a slatted screen
-//   images/gallery-sign-night.webp        — Illuminated Liora Terrace sign at night
-//   images/gallery-courtyard.webp         — Bright paved courtyard in front of the reception
-//   images/gallery-walkway-night.webp     — Long walkway lit by warm spotlights at night
-//   images/gallery-signage-wall.webp      — Brick-clad signage wall and paved forecourt
-//   images/gallery-pergola-night.webp     — Planted walkway beneath the pergola after dark
-//   images/gallery-parking.webp           — Covered parking area beside the reception
 var GALLERY = [
-  { src: 'images/studio-bed.webp', alt: 'Studio bedroom with upholstered bed, white linen and warm cove lighting' },
-  { src: 'images/studio-kitchenette.webp', alt: 'Kitchenette with white cabinets, sink and round dining table' },
-  { src: 'images/studio-bedroom-drapes.webp', alt: 'Studio bedroom with grey drapes and polished stone floor' }
+  { src: 'images/signage-day.jpg', alt: 'Liora Terrace exterior and signage under a clear blue sky' },
+  { src: 'images/studio-bedroom-1.jpg', alt: 'Studio bedroom with upholstered bed, white linen and warm cove lighting' },
+  { src: 'images/pergola-day.jpg', alt: 'Sunlit pergola walkway between the studios, lined with planters' },
+  { src: 'images/studio-kitchenette.jpg', alt: 'Kitchenette with white cabinets, sink and round dining table' },
+  { src: 'images/reception-night.jpg', alt: 'Reception entrance glowing with warm light at night' },
+  { src: 'images/studio-bedroom-2.jpg', alt: 'Studio bedroom with grey drapes and polished stone floor' },
+  { src: 'images/reception-day.jpg', alt: 'Reception building with tiled roof and potted palms by day' },
+  { src: 'images/walkway-plants-night.jpg', alt: 'Slatted plant wall and lit walkway in the evening' },
+  { src: 'images/plant-wall-day.jpg', alt: 'Entrance garden with hanging plants on a slatted screen' },
+  { src: 'images/sign-night.jpg', alt: 'Illuminated Liora Terrace sign at night' },
+  { src: 'images/courtyard.jpg', alt: 'Bright paved courtyard in front of the reception' },
+  { src: 'images/suite-door.jpg', alt: 'Suite entrance with brick pillars, wall lights and a timber door' },
+  { src: 'images/walkway-night.jpg', alt: 'Long walkway lit by warm spotlights at night' },
+  { src: 'images/signage-wall.jpg', alt: 'Brick-clad signage wall and paved forecourt' },
+  { src: 'images/pergola-night.jpg', alt: 'Planted walkway beneath the pergola after dark' },
+  { src: 'images/courtyard-carport.jpg', alt: 'Paved forecourt between the suites and the covered carport' },
+  { src: 'images/parking.jpg', alt: 'Covered parking area beside the reception' }
 ];
 
 // ==================================================================
