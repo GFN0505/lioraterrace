@@ -55,8 +55,11 @@ on the links in `index.html` and the same numbers plus `VERSION` in `sw.js`.
 
 ### Your own domain
 
-When you move to your own domain, update `"url"` and the image links in the business details
-(`application/ld+json` in `index.html`) and the `og:image` link.
+The live site is https://www.lioraterrace.com, hosted on Vercel, which redeploys automatically on every push to
+`main` (lioraterrace.com redirects to www). At Namecheap the DNS has an `A` record on `@` pointing to Vercel
+(216.198.79.1) and a `CNAME` on `www` pointing to Vercel's address; nothing else on `@` or `www`. The github.io copy
+still works and points search engines to the www address. If the address ever changes, update the `og:url`,
+`og:image` and canonical links and the `url` and image links in the business details (`application/ld+json`).
 
 ## View it locally
 
