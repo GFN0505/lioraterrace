@@ -11,12 +11,59 @@
   <meta property="og:description" content="A newly built, safe and serene studio short-let off Adonai Drep Road, Jos, Plateau State.">
   <meta property="og:image" content="https://gfn0505.github.io/lioraterrace/images/signage-day.jpg">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Liora">
+  <link rel="preload" as="image" href="images/signage-wall.jpg" fetchpriority="high">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=4">
-  <script src="js/main.js?v=4" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <script src="js/main.js?v=5" defer></script>
+  <script src="js/effects.js?v=5" defer></script>
+  <script src="js/booking.js?v=5" defer></script>
+  <script src="js/gallery.js?v=5" defer></script>
+  <script src="js/tour.js?v=5" defer></script>
+
+  <!-- Business details for Google and other search engines. If you move to your own domain, update "url" and the image links. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Liora Terrace",
+    "description": "A newly built, safe and serene studio short-let off Adonai Drep Road, Jos. 24/7 electricity, in-house chef, free Wi-Fi.",
+    "url": "https://gfn0505.github.io/lioraterrace/",
+    "image": [
+      "https://gfn0505.github.io/lioraterrace/images/signage-day.jpg",
+      "https://gfn0505.github.io/lioraterrace/images/studio-bedroom-1.jpg",
+      "https://gfn0505.github.io/lioraterrace/images/pergola-night.jpg"
+    ],
+    "telephone": "+2347025150660",
+    "priceRange": "₦55,000 per night",
+    "currenciesAccepted": "NGN",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Adonai Drep Road",
+      "addressLocality": "Jos",
+      "addressRegion": "Plateau State",
+      "addressCountry": "NG"
+    },
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "24/7 electricity", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "In-house chef", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Parking", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Kitchenette", "value": true }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/lioraterrace",
+      "https://x.com/lioraterrace",
+      "https://web.facebook.com/profile.php?id=61597862939782"
+    ]
+  }
+  </script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -30,6 +77,7 @@
     </a>
     <nav class="nav-links" aria-label="Main">
       <a class="lk" href="#studio">The Studio</a>
+      <a class="lk" href="#tour">Tour</a>
       <a class="lk" href="#amenities">Amenities</a>
       <a class="lk" href="#gallery">Gallery</a>
       <a class="lk" href="#location">Location</a>
@@ -45,6 +93,7 @@
   </div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
     <a class="lk" href="#studio">The Studio</a>
+    <a class="lk" href="#tour">Video Tour</a>
     <a class="lk" href="#amenities">Amenities</a>
     <a class="lk" href="#gallery">Gallery</a>
     <a class="lk" href="#location">Location</a>
@@ -71,6 +120,12 @@
   </div>
   <div class="hero__rail" role="group" aria-label="Hero photos"></div>
   <div class="wrap hero__content hfx">
+    <p class="hero__live" aria-label="Now in Jos">
+      <span class="hero__live-dot" aria-hidden="true"></span>
+      <span class="hero__live-where">Jos now</span>
+      <span class="hero__live-time"></span>
+      <span class="hero__live-wx"><span class="hero__live-temp"></span> <span class="hero__live-sky"></span></span>
+    </p>
     <p class="hero__eyebrow">Jos · Plateau State</p>
     <h1>Your Home Away From Home in Jos</h1>
     <p class="hero__lede">A newly built, safe and serene studio short-let off Adonai Drep Road.</p>
@@ -92,12 +147,44 @@
       <p class="booking__rate"><strong>₦55,000</strong> per night</p>
     </div>
     <div class="booking__fields">
-      <label class="field">Check-in<input id="check-in" type="date" required></label>
-      <label class="field">Check-out<input id="check-out" type="date" required></label>
-      <label class="field">Guests<input id="guests" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
-      <a id="book-submit" href="https://wa.me/2347025150660" target="_blank" rel="noopener" class="btn booking__submit">Check on WhatsApp</a>
+      <button type="button" id="pick-in" class="field field--pick" aria-haspopup="dialog" aria-controls="calendar" aria-expanded="false">
+        <span class="field__label">Check-in</span>
+        <span class="field__value">Add date</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      </button>
+      <button type="button" id="pick-out" class="field field--pick" aria-haspopup="dialog" aria-controls="calendar" aria-expanded="false">
+        <span class="field__label">Check-out</span>
+        <span class="field__value">Add date</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      </button>
+      <div class="field field--guests" role="group" aria-labelledby="guests-label">
+        <span class="field__label" id="guests-label">Guests</span>
+        <div class="stepper">
+          <button type="button" class="stepper__btn" data-step="-1" aria-label="One fewer guest">−</button>
+          <output id="guests" aria-live="polite">1</output>
+          <button type="button" class="stepper__btn" data-step="1" aria-label="One more guest">+</button>
+        </div>
+      </div>
+      <a id="book-submit" href="https://wa.me/2347025150660" target="_blank" rel="noopener" class="btn booking__submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9.2 8.6c.2 2.9 3.1 5.8 6 6l1.1-1.4-2-1.1-.9.7a4 4 0 0 1-2.4-2.4l.7-.9-1.1-2-1.4 1.1z"/></svg><span class="btn__text">Check on WhatsApp</span></a>
     </div>
-    <p id="book-summary" class="booking__summary" role="status">Pick your dates to see your total. We will confirm availability on WhatsApp.</p>
+
+    <div id="calendar" class="cal" role="dialog" aria-label="Choose your dates" hidden>
+      <div class="cal__top">
+        <button type="button" class="cal__nav" data-dir="-1" aria-label="Previous month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="cal__hint" aria-live="polite"></p>
+        <button type="button" class="cal__nav" data-dir="1" aria-label="Next month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="cal__months"></div>
+      <div class="cal__foot">
+        <button type="button" class="cal__clear">Clear dates</button>
+        <button type="button" class="btn btn--sm cal__done">Done</button>
+      </div>
+    </div>
+
+    <div class="booking__bottom">
+      <p id="book-summary" class="booking__summary" role="status">Pick your dates to see your total. We will confirm availability on WhatsApp.</p>
+      <p class="booking__total" hidden><span>Estimated total</span><strong>₦<span id="book-total" data-format="money">0</span></strong></p>
+    </div>
     <p id="book-alt" class="booking__alt" hidden>Prefer WhatsApp? <a href="https://wa.me/2347025150660" target="_blank" rel="noopener">Send us your dates</a></p>
   </form>
 </section>
@@ -122,21 +209,21 @@
       <h2 id="why-title" class="h2">Rest easy. We have the essentials covered.</h2>
     </div>
     <div class="feature-grid">
-      <div class="rv feature">
+      <div class="rv"><div class="feature tilt">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E9C98F" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-        <h3>24/7 Electricity</h3>
+        <h3><span data-count="24">24</span>/7 Electricity</h3>
         <p>Power that stays on, day and night. No generator noise, no interruptions to your rest or your work.</p>
-      </div>
-      <div class="rv feature">
+      </div></div>
+      <div class="rv"><div class="feature tilt">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E9C98F" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
         <h3>Safe &amp; Serene</h3>
         <p>A calm, secure compound in a quiet part of Jos, so you can come and go with peace of mind.</p>
-      </div>
-      <div class="rv feature">
+      </div></div>
+      <div class="rv"><div class="feature tilt">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E9C98F" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 14a4 4 0 1 1 2-7.5 4.5 4.5 0 0 1 8 0A4 4 0 1 1 18 14v6H6v-6z"/><path d="M6 17h12"/></svg>
         <h3>In-House Chef</h3>
         <p>Home-cooked and local meals prepared for you on request. Just ask.</p>
-      </div>
+      </div></div>
     </div>
     <ul class="perks">
       <li class="rv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E9C98F" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>Newly built &amp; tastefully furnished</li>
@@ -170,8 +257,39 @@
         <div><dt>TVs</dt><dd>55" in the bedroom, 40" in the dining area</dd></div>
       </dl>
       <div class="price-row">
-        <p><span class="price">₦55,000</span><span class="price-unit"> / night</span></p>
+        <p><span class="price">₦<span data-count="55000" data-format="money">55,000</span></span><span class="price-unit"> / night</span></p>
         <a href="#book" class="btn">Book Your Stay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO TOUR (silent: the file has no sound and the player has no sound controls) -->
+<section id="tour" class="tour" aria-labelledby="tour-title">
+  <div class="wrap tour__inner">
+    <div class="rv tour__copy">
+      <p class="eyebrow eyebrow--gold">Video tour</p>
+      <h2 id="tour-title" class="h2">Walk through before you arrive.</h2>
+      <p class="tour__lede">From the forecourt to the bathroom in under half a minute. Tap a room to jump to it.</p>
+      <ol class="chapters">
+        <li><button type="button" class="chapter" data-t="0"><span class="chapter__n">01</span><span class="chapter__name">Arrival</span><span class="chapter__t">0:00</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="chapter" data-t="5.5"><span class="chapter__n">02</span><span class="chapter__name">Kitchenette &amp; dining</span><span class="chapter__t">0:05</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="chapter" data-t="10"><span class="chapter__n">03</span><span class="chapter__name">Hallway</span><span class="chapter__t">0:10</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="chapter" data-t="12.5"><span class="chapter__n">04</span><span class="chapter__name">Bedroom</span><span class="chapter__t">0:12</span><i aria-hidden="true"></i></button></li>
+        <li><button type="button" class="chapter" data-t="18"><span class="chapter__n">05</span><span class="chapter__name">Bathroom</span><span class="chapter__t">0:18</span><i aria-hidden="true"></i></button></li>
+      </ol>
+    </div>
+    <div class="rv tour__stage">
+      <div class="tour__device">
+        <video class="tour__video" data-src="video/tour.mp4" poster="images/tour-poster.jpg" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-label="Silent video tour of the studio: arrival, kitchenette, hallway, bedroom and bathroom"></video>
+        <div class="tour__hud">
+          <button type="button" class="tour__play" aria-label="Play tour" aria-pressed="false">
+            <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>
+          </button>
+          <div class="tour__progress" role="slider" tabindex="0" aria-label="Tour position" aria-valuemin="0" aria-valuemax="100"><i></i><span class="tour__ticks"></span></div>
+          <span class="tour__time">0:00 / 0:26</span>
+        </div>
       </div>
     </div>
   </div>
@@ -201,7 +319,11 @@
       <p class="eyebrow">Gallery</p>
       <h2 id="gallery-title" class="h2">Morning light to lantern glow.</h2>
     </div>
-    <p class="gallery__hint">Tap any photo to view full screen.</p>
+    <p class="gallery__hint">Tap any photo to view it full screen. Pinch or double-tap to zoom.</p>
+  </div>
+  <div class="gallery__bar">
+    <div class="gallery__filters" role="group" aria-label="Filter photos"></div>
+    <p class="gallery__count" aria-live="polite"></p>
   </div>
   <div class="gallery__grid"></div>
 </section>
@@ -215,8 +337,8 @@
       <p>Jos is known for its gentle climate, rolling green hills and soft highland light. Liora Terrace is your calm base for all of it.</p>
     </div>
     <div class="tiles tiles--two">
-      <div class="rv tile"><p class="tile__label">To town centre</p><p class="tile__big">15–20 mins</p><p class="tile__note">Terminus / Jos city centre, about 9 km</p></div>
-      <div class="rv tile"><p class="tile__label">To Yakubu Gowon Airport</p><p class="tile__big">40–45 mins</p><p class="tile__note">Heipang, about 30 km by road</p></div>
+      <div class="rv tile"><p class="tile__label">To town centre</p><p class="tile__big"><span data-count="15">15</span>–<span data-count="20">20</span> mins</p><p class="tile__note">Terminus / Jos city centre, about 9 km</p></div>
+      <div class="rv tile"><p class="tile__label">To Yakubu Gowon Airport</p><p class="tile__big"><span data-count="40">40</span>–<span data-count="45">45</span> mins</p><p class="tile__note">Heipang, about 30 km by road</p></div>
     </div>
     <div class="tiles tiles--wide">
       <div class="rv tile">
@@ -337,7 +459,13 @@
         </div>
       </div>
     </div>
-    <p class="copyright">© <span id="year">2026</span> Liora Terrace. All rights reserved.</p>
+    <div class="footer-bottom">
+      <p class="copyright">© <span id="year">2026</span> Liora Terrace. All rights reserved.</p>
+      <button type="button" id="install-app" class="install-btn" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Install the Liora app
+      </button>
+    </div>
   </div>
 </footer>
 
@@ -354,11 +482,12 @@
 
 <!-- LIGHTBOX -->
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-  <img src="" alt="">
+  <div class="lb-stage"><img src="" alt="" draggable="false"></div>
   <button type="button" class="lb-btn lb-close" aria-label="Close photo viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <button type="button" class="lb-btn lb-prev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button type="button" class="lb-btn lb-next" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <p class="lb-count"></p>
+  <div class="lb-thumbs" aria-label="All photos"></div>
 </div>
 
 <!-- Shared star shape for review ratings -->

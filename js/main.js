@@ -29,25 +29,26 @@ var HERO_SLIDES = [
 ];
 var SLIDE_MS = 6500;
 
-// Gallery. Add photos to /images and list them here, in display order.
+// Gallery. Add photos to /images (and a 480px-wide copy to /images/sm) and list them here.
+// tag: 'day', 'night' or 'studio' — used by the gallery filter buttons.
 var GALLERY = [
-  { src: 'images/signage-day.jpg', alt: 'Liora Terrace exterior and signage under a clear blue sky' },
-  { src: 'images/studio-bedroom-1.jpg', alt: 'Studio bedroom with upholstered bed, white linen and warm cove lighting' },
-  { src: 'images/pergola-day.jpg', alt: 'Sunlit pergola walkway between the studios, lined with planters' },
-  { src: 'images/studio-kitchenette.jpg', alt: 'Kitchenette with white cabinets, sink and round dining table' },
-  { src: 'images/reception-night.jpg', alt: 'Reception entrance glowing with warm light at night' },
-  { src: 'images/studio-bedroom-2.jpg', alt: 'Studio bedroom with grey drapes and polished stone floor' },
-  { src: 'images/reception-day.jpg', alt: 'Reception building with tiled roof and potted palms by day' },
-  { src: 'images/walkway-plants-night.jpg', alt: 'Slatted plant wall and lit walkway in the evening' },
-  { src: 'images/plant-wall-day.jpg', alt: 'Entrance garden with hanging plants on a slatted screen' },
-  { src: 'images/sign-night.jpg', alt: 'Illuminated Liora Terrace sign at night' },
-  { src: 'images/courtyard.jpg', alt: 'Bright paved courtyard in front of the reception' },
-  { src: 'images/suite-door.jpg', alt: 'Suite entrance with brick pillars, wall lights and a timber door' },
-  { src: 'images/walkway-night.jpg', alt: 'Long walkway lit by warm spotlights at night' },
-  { src: 'images/signage-wall.jpg', alt: 'Brick-clad signage wall and paved forecourt' },
-  { src: 'images/pergola-night.jpg', alt: 'Planted walkway beneath the pergola after dark' },
-  { src: 'images/courtyard-carport.jpg', alt: 'Paved forecourt between the suites and the covered carport' },
-  { src: 'images/parking.jpg', alt: 'Covered parking area beside the reception' }
+  { src: 'images/signage-day.jpg', tag: 'day', alt: 'Liora Terrace exterior and signage under a clear blue sky' },
+  { src: 'images/studio-bedroom-1.jpg', tag: 'studio', alt: 'Studio bedroom with upholstered bed, white linen and warm cove lighting' },
+  { src: 'images/pergola-day.jpg', tag: 'day', alt: 'Sunlit pergola walkway between the studios, lined with planters' },
+  { src: 'images/studio-kitchenette.jpg', tag: 'studio', alt: 'Kitchenette with white cabinets, sink and round dining table' },
+  { src: 'images/reception-night.jpg', tag: 'night', alt: 'Reception entrance glowing with warm light at night' },
+  { src: 'images/studio-bedroom-2.jpg', tag: 'studio', alt: 'Studio bedroom with grey drapes and polished stone floor' },
+  { src: 'images/reception-day.jpg', tag: 'day', alt: 'Reception building with tiled roof and potted palms by day' },
+  { src: 'images/walkway-plants-night.jpg', tag: 'night', alt: 'Slatted plant wall and lit walkway in the evening' },
+  { src: 'images/plant-wall-day.jpg', tag: 'day', alt: 'Entrance garden with hanging plants on a slatted screen' },
+  { src: 'images/sign-night.jpg', tag: 'night', alt: 'Illuminated Liora Terrace sign at night' },
+  { src: 'images/courtyard.jpg', tag: 'day', alt: 'Bright paved courtyard in front of the reception' },
+  { src: 'images/suite-door.jpg', tag: 'day', alt: 'Suite entrance with brick pillars, wall lights and a timber door' },
+  { src: 'images/walkway-night.jpg', tag: 'night', alt: 'Long walkway lit by warm spotlights at night' },
+  { src: 'images/signage-wall.jpg', tag: 'day', alt: 'Brick-clad signage wall and paved forecourt' },
+  { src: 'images/pergola-night.jpg', tag: 'night', alt: 'Planted walkway beneath the pergola after dark' },
+  { src: 'images/courtyard-carport.jpg', tag: 'day', alt: 'Paved forecourt between the suites and the covered carport' },
+  { src: 'images/parking.jpg', tag: 'day', alt: 'Covered parking area beside the reception' }
 ];
 
 // ==================================================================
@@ -248,114 +249,6 @@ var GALLERY = [
       document.body.classList.toggle('past-hero', !e.isIntersecting && e.boundingClientRect.top < 0);
     }, { threshold: 0 }).observe(hero);
   }
-
-  // ---- Booking form ----
-  var form = $('#book-form');
-  var cin = $('#check-in'), cout = $('#check-out'), guestsInput = $('#guests');
-  var submit = $('#book-submit'), summary = $('#book-summary'), alt = $('#book-alt');
-
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function nice(s) { return new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
-
-  function updateBooking() {
-    var today = iso(new Date());
-    cin.min = today;
-    cout.min = cin.value ? iso(new Date(Date.parse(cin.value + 'T00:00:00') + 86400000)) : today;
-
-    var nights = 0, valid = false, bad = false;
-    if (cin.value && cout.value) {
-      nights = Math.round((Date.parse(cout.value) - Date.parse(cin.value)) / 86400000);
-      valid = nights > 0; bad = !valid;
-    }
-    var g = Math.max(1, parseInt(guestsInput.value, 10) || 1);
-    var msg = valid
-      ? "Hello Liora Terrace, I'd like to book from " + nice(cin.value) + ' to ' + nice(cout.value) + ' for ' + g + ' guest(s).'
-      : "Hello Liora Terrace, I'd like to check availability for " + g + ' guest(s).';
-    var wa = waLink(msg);
-
-    submit.href = (BOOKING_URL && valid) ? BOOKING_URL(cin.value, cout.value, g) : wa;
-    submit.textContent = BOOKING_URL ? 'Check Availability' : 'Check on WhatsApp';
-    alt.hidden = !BOOKING_URL;
-    $('a', alt).href = wa;
-
-    summary.classList.toggle('is-error', bad);
-    summary.textContent = bad ? 'Check-out must be after check-in.'
-      : valid ? nights + ' night' + (nights > 1 ? 's' : '') + ' · ₦' + (RATE * nights).toLocaleString('en-NG') + ' estimated total. We will confirm on WhatsApp.'
-      : 'Pick your dates to see your total. We will confirm availability on WhatsApp.';
-  }
-  [cin, cout, guestsInput].forEach(function (input) {
-    input.addEventListener('change', updateBooking);
-    input.addEventListener('input', updateBooking);
-  });
-  form.addEventListener('submit', function (e) { e.preventDefault(); });
-  updateBooking();
-
-  // ---- Gallery & lightbox ----
-  var grid = $('.gallery__grid');
-  var lightbox = $('#lightbox');
-  var lbImg = $('img', lightbox), lbCount = $('.lb-count', lightbox), lbClose = $('.lb-close', lightbox);
-  var lbIndex = -1, lastFocus = null, touchX = null;
-
-  GALLERY.forEach(function (item, i) {
-    var btn = el('button', {
-      type: 'button', class: 'gi rvi',
-      'aria-label': 'Open photo ' + (i + 1) + ' of ' + GALLERY.length + ': ' + item.alt
-    });
-    btn.appendChild(el('img', { src: item.src, alt: item.alt, loading: 'lazy', decoding: 'async' }));
-    btn.addEventListener('click', function () { openLightbox(i); });
-    grid.appendChild(btn);
-  });
-
-  function renderLightbox() {
-    var item = GALLERY[lbIndex];
-    lbImg.src = item.src;
-    lbImg.alt = item.alt;
-    lbCount.textContent = (lbIndex + 1) + ' / ' + GALLERY.length;
-  }
-  function openLightbox(i) {
-    lastFocus = document.activeElement;
-    lbIndex = i;
-    renderLightbox();
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-    lbClose.focus();
-  }
-  function closeLightbox() {
-    lightbox.hidden = true;
-    lbIndex = -1;
-    document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
-  }
-  function step(delta) {
-    var n = GALLERY.length;
-    lbIndex = (lbIndex + delta + n) % n;
-    renderLightbox();
-  }
-  lbClose.addEventListener('click', closeLightbox);
-  $('.lb-prev', lightbox).addEventListener('click', function () { step(-1); });
-  $('.lb-next', lightbox).addEventListener('click', function () { step(1); });
-  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', function (e) {
-    if (lightbox.hidden) return;
-    if (e.key === 'Escape') closeLightbox();
-    else if (e.key === 'ArrowLeft') step(-1);
-    else if (e.key === 'ArrowRight') step(1);
-    else if (e.key === 'Tab') {
-      // keep focus inside the viewer
-      var f = lightbox.querySelectorAll('button');
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-  lightbox.addEventListener('touchstart', function (e) { touchX = e.touches[0] ? e.touches[0].clientX : null; }, { passive: true });
-  lightbox.addEventListener('touchend', function (e) {
-    if (touchX == null || !e.changedTouches[0]) return;
-    var dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
-    touchX = null;
-  });
 
   // ---- Footer year ----
   var year = $('#year');
