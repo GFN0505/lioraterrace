@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy | Liora Terrace</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://www.lioraterrace.com/privacy.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;600&display=swap">
+  <style>
+    body { margin: 0; background: #F7F2EA; color: #2A211B; font: 400 17px/1.7 Manrope, system-ui, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 64px 22px 80px; }
+    h1 { font: 500 clamp(36px, 6vw, 52px)/1.1 'Cormorant Garamond', Georgia, serif; margin: 0 0 8px; }
+    h2 { font: 600 18px/1.4 Manrope, sans-serif; margin: 36px 0 6px; }
+    a { color: #8A5A16; }
+    .muted { color: #6B5D51; font-size: 15px; }
+    button { font: 600 15px Manrope, sans-serif; border-radius: 999px; padding: 10px 20px; border: 1px solid #B07A2A; background: transparent; color: #2A211B; cursor: pointer; }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="./">← Liora Terrace</a></p>
+  <h1>Privacy</h1>
+  <p class="muted">Last updated 21 December 2026</p>
+
+  <h2>What we collect</h2>
+  <p>This website doesn't ask for your name or contact details. When you book, the site opens WhatsApp with your dates
+  and number of guests filled in; nothing is sent until you press send in WhatsApp. Messages and calls you send us are
+  used only to handle your stay.</p>
+
+  <h2>Cookies and ads</h2>
+  <p>If you choose <strong>OK</strong> on the cookie notice, we use the Meta Pixel and the Google tag. They place cookies
+  and tell Meta and Google which pages you viewed and whether you tapped to contact us, so we can see which of our ads
+  bring guests and show our ads to people likely to be interested. Meta and Google handle this data under their own
+  policies: <a href="https://www.facebook.com/privacy/policy" rel="noopener">Meta</a> and
+  <a href="https://policies.google.com/privacy" rel="noopener">Google</a>. If you choose <strong>No thanks</strong>,
+  neither is loaded.</p>
+  <p><button type="button" id="reset">Change my cookie choice</button> <span id="reset-msg" class="muted" role="status"></span></p>
+
+  <h2>Other services</h2>
+  <p>The site loads fonts from Google Fonts and the current Jos weather from Open-Meteo. These receive your IP address
+  as part of loading them, and no cookies are set.</p>
+
+  <h2>Your rights</h2>
+  <p>Under the Nigeria Data Protection Act 2023 you can ask what we hold about you, ask us to correct or delete it, or
+  withdraw consent. Contact us on WhatsApp or by phone at <a href="tel:+2347025150660">+234 702 515 0660</a>.</p>
+</main>
+<script>
+  document.getElementById('reset').addEventListener('click', function () {
+    try { localStorage.removeItem('liora-consent'); } catch (e) {}
+    document.getElementById('reset-msg').textContent = 'Done. You will be asked again on the home page.';
+  });
+</script>
+</body>
+</html>

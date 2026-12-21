@@ -61,6 +61,14 @@ The live site is https://www.lioraterrace.com, hosted on Vercel, which redeploys
 still works and points search engines to the www address. If the address ever changes, update the `og:url`,
 `og:image` and canonical links and the `url` and image links in the business details (`application/ld+json`).
 
+### Ad tracking (Meta Pixel and Google Ads)
+
+Put your IDs in `js/main.js` (`META_PIXEL_ID`, `GOOGLE_TAG_ID`, `GOOGLE_ADS_LEAD`). Nothing loads while they are
+`null`. Once set, visitors see a short cookie notice and the tags load only if they choose OK (`js/track.js`).
+Events: **Lead** / `generate_lead` (plus the Google Ads conversion) when someone sends a WhatsApp booking request with
+dates, **Contact** / `contact` for other WhatsApp or phone taps, and **ViewContent** / `view_tour` when the video plays.
+`privacy.html` explains this to visitors and lets them change their choice.
+
 ## View it locally
 
 ```bash

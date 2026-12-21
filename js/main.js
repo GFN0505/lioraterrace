@@ -13,6 +13,16 @@ var WHATSAPP = '2347025150660';   // WhatsApp number for wa.me links, no plus si
 //   };
 var BOOKING_URL = null;
 
+// Ad tracking. Leave as null until you have the IDs; nothing loads and no
+// cookie notice shows while all three are null. Visitors are asked first.
+//   META_PIXEL_ID   — Meta Events Manager > Data sources > your pixel, e.g. '1234567890123456'
+//   GOOGLE_TAG_ID   — Google Ads > Tools > Google tag, e.g. 'AW-123456789' (or a GA4 'G-XXXXXXX')
+//   GOOGLE_ADS_LEAD — the "Send to" value of your Google Ads conversion action for
+//                     WhatsApp booking requests, e.g. 'AW-123456789/AbCdEfGhIjK'
+var META_PIXEL_ID = null;
+var GOOGLE_TAG_ID = null;
+var GOOGLE_ADS_LEAD = null;
+
 // Hero slideshow. Add photos to /images and list them here.
 //   label — short caption shown in the slide counter and rail
 //   pos   — which part of the photo stays in view when it's cropped to the wide hero
