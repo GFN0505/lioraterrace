@@ -37,6 +37,7 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;           // weather, fonts, WhatsApp: straight to the network
   if (/\.mp4$/.test(url.pathname) || req.headers.has('range')) return;
+  if (url.pathname.indexOf('/_vercel/') === 0) return;   // analytics: never cache
 
   if (req.mode === 'navigate') {
     e.respondWith(
